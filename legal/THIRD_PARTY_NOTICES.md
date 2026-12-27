@@ -8,7 +8,7 @@ No project `LICENSE` has been chosen or added to this repository. Nothing in thi
 
 The [Legal information](legal.html) page identifies the deployment's operator and contact. See also [Privacy](PRIVACY.md) and [Terms of use](TERMS.md). Publishing these notices does not establish that a deployment is lawful or that all third-party obligations have been met.
 
-**Public Web profile (`browser-only-v1`):** the release workflow excludes the optional libmedia/FFmpeg JavaScript/Wasm decoder distribution and its loading bridge from both the downloadable Web ZIP and GitHub Pages. Browser video, native HLS and HLS.js remain, with unmodified Mediabunny core for direct TS/MKV container remuxing into MSE fragmented MP4 using browser-supported codecs. No optional codec extensions or FFmpeg codec binaries ship in this profile. The compatibility-decoding section below describes optional assets in the developer repository, **not components shipped in this public Web profile**. Its generated standalone notices explicitly identify this exclusion and retain the notices for the components actually distributed.
+**Public Web profile (`browser-only-v1`):** the release workflow excludes the optional libmedia/FFmpeg JavaScript/Wasm decoder distribution and its loading bridge from both the downloadable Web ZIP and GitHub Pages. Playback uses Flutter's published web player and the browser's native support. HLS.js and Mediabunny remain in the bundle as legacy assets alongside their required notices and source. No optional codec extensions or FFmpeg codec binaries ship in this profile. The compatibility-decoding section below describes optional assets in the developer repository.
 
 For developer builds, source-repository redistribution, or any distribution that includes those optional binaries, resolve the libmedia/FFmpeg corresponding-source, dependency-license and replacement/relinking review described below and in the vendor notice. The current source pointers are not a complete corresponding-source bundle. Excluding those binaries from a Web bundle does not resolve obligations for copies already distributed or for the repository containing them. Review the remaining dependencies and applicable codec/patent, API, artwork and trademark permissions as well.
 
@@ -19,8 +19,9 @@ The standalone web notices packager copies the full license texts, notices, sour
 The app's **Settings > About & Privacy > Open source licenses** screen uses Flutter's `LicensePage` and generated `LicenseRegistry` data to display licenses supplied by Flutter and bundled Dart/Flutter packages. That in-app list is generated from the dependencies included in the particular build and is the appropriate dependency-level notice for that build.
 
 The locally patched `flutter_chrome_cast` **2.0.0** retains its **BSD-3-Clause**
-license in [packages/flutter_chrome_cast/LICENSE](packages/flutter_chrome_cast/LICENSE). Its iOS Swift package minimum
-version fix is documented in `packages/flutter_chrome_cast/LOCAL_PATCHES.md`.
+license in [packages/flutter_chrome_cast/LICENSE](packages/flutter_chrome_cast/LICENSE).
+Its native SDK and session integration changes are documented in
+`packages/flutter_chrome_cast/LOCAL_PATCHES.md`.
 
 ## TMDB artwork and attribution
 
@@ -47,20 +48,22 @@ The upstream [notice](web/vendor/hls.js-1.7.4/LICENSE),
 `web/vendor/hls.js-1.7.4/` alongside the unmodified JavaScript distribution.
 HLS.js transmuxes supported HLS media; it does not add codec transcoding.
 
-The locally patched `video_player_web` **2.4.0** remains subject to the Flutter
-Authors' **BSD-3-Clause** license, retained in
-[packages/video_player_web/LICENSE](packages/video_player_web/LICENSE). Local integration changes are documented
-in that package's `PATCHES.md`.
+The published [`video_player_web` **2.4.0**](https://pub.dev/packages/video_player_web/versions/2.4.0)
+uses the Flutter Authors' **BSD-3-Clause** license. Its license is included in
+Flutter's build-specific notices.
 
 ## Browser container remuxing (Mediabunny)
 
-The public `browser-only-v1` profile includes the unmodified **Mediabunny 1.65.2 core**, copyright (c) 2026-present Vanilagy and contributors, under the **Mozilla Public License 2.0 (MPL-2.0)**. Preserve the individual copyright/license notices in its covered source. The five pinned files in `web/vendor/mediabunny-1.65.2/` are `mediabunny.min.mjs`, [full MPL license](web/vendor/mediabunny-1.65.2/LICENSE), [NOTICE.md](web/vendor/mediabunny-1.65.2/NOTICE.md), [SOURCE.json](web/vendor/mediabunny-1.65.2/SOURCE.json), and the [matching MPL-covered source download — original npm archive (TGZ)](web/vendor/mediabunny-1.65.2/mediabunny-1.65.2.tgz). The archive's pinned npm SHA-512 integrity and per-file SHA-256 hashes are recorded in `SOURCE.json` and verified offline by `tool/web_remux_assets.py`.
+The public `browser-only-v1` profile includes the unmodified **Mediabunny 1.66.5 core**, copyright (c) 2026-present Vanilagy and contributors, under the **Mozilla Public License 2.0 (MPL-2.0)**. Preserve the individual copyright/license notices in its covered source. The five pinned files in `web/vendor/mediabunny-1.66.5/` are `mediabunny.min.mjs`, [full MPL license](web/vendor/mediabunny-1.66.5/LICENSE), [NOTICE.md](web/vendor/mediabunny-1.66.5/NOTICE.md), [SOURCE.json](web/vendor/mediabunny-1.66.5/SOURCE.json), and the [matching MPL-covered source download — original npm archive (TGZ)](web/vendor/mediabunny-1.66.5/mediabunny-1.66.5.tgz). The archive's pinned npm SHA-512 integrity and per-file SHA-256 hashes are recorded in `SOURCE.json` and verified offline by `tool/web_remux_assets.py`.
 
-That exact original npm archive contains 66 `package/src/*.ts` files: the preferred source form of the covered library, including its notices, plus README, package metadata, LICENSE and the upstream distribution. The archive is served alongside the library, not merely linked to a moving upstream repository. No vendor-library files have been modified. The app's own adapter is separate in `web/remux_bridge.js`; no application-source license has been chosen. Upstream: https://github.com/Vanilagy/mediabunny at revision `173f6b70765fa3a6ffc1c82737514416fa559ef5`.
+That exact original npm archive contains 67 `package/src/*.ts` files, the preferred source form of the covered library. It includes the source notices, README, package metadata, LICENSE and the unmodified upstream distribution. The app serves the archive alongside the library and keeps its adapter in `web/remux_bridge.js`. [Upstream revision](https://github.com/Vanilagy/mediabunny/tree/52ca0157194bad6ae3f2a4238cf7cffaa7b8449a)
 
 MPL-covered source remains available under MPL-2.0. Its rights to use, modify and redistribute covered software, subject to that license, are not overridden by application terms or the project's unchosen license. Distributors must retain the full license, notices, source metadata and matching covered-source download; review MPL obligations for any later covered-file modifications. This is not a grant of rights to provider content, codecs or project branding, or a claim of legal clearance.
 
-This core-only integration includes **no optional codec-extension packages or FFmpeg codec binaries**. It remuxes direct TS/MKV into MSE fragmented MP4 in the browser; it does not transcode or add unsupported HEVC, AC-3 or DTS codecs, bypass DRM, or guarantee playback. Assets are self-hosted; no new CDN, provider proxy or backend is added. Provider requests remain direct and subject to HTTP Range, CORS and HTTPS requirements and source-credential privacy risks described in [Privacy](PRIVACY.md).
+These retained assets include the library and the former TS/MKV remux bridge.
+The published web player uses the browser's built-in playback capabilities.
+Provider requests remain direct and subject to the requirements and
+source-credential privacy risks described in [Privacy](PRIVACY.md).
 
 ## Browser compatibility decoding (libmedia / FFmpeg)
 

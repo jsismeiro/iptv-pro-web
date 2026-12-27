@@ -1,0 +1,16 @@
+{
+  "project": "https://github.com/Vanilagy/mediabunny",
+  "version": "1.66.5",
+  "revision": "52ca0157194bad6ae3f2a4238cf7cffaa7b8449a",
+  "license": "MPL-2.0",
+  "npm_tarball": "https://registry.npmjs.org/mediabunny/-/mediabunny-1.66.5.tgz",
+  "npm_integrity": "sha512-g2H+TdA0cKszM4ZKae9JszxWKLUpmte1Je/F9TY5Et0uO9a6k82V7HGrI3X9RT6ILFOK3Vi2nB9SjifWn5yyPw==",
+  "covered_source_archive": "mediabunny-1.66.5.tgz",
+  "note": "Unmodified core only; browser codecs; no FFmpeg or optional codec extensions.",
+  "files": {
+    "LICENSE": "3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04",
+    "NOTICE.md": "4c283f411aab544895029f4d5f4d9e0a9248ba60d6ce16f482648241553e6b38",
+    "mediabunny-1.66.5.tgz": "5ff58a9c422550422e75def409bf69e6f722eb49b4135b3d8a352d073547c198",
+    "mediabunny.min.mjs": "42d6f069c9a96836f97be3a93a5c4fdceb3695217e04a07bf345ae597c0dc9c4"
+  }
+}

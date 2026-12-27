@@ -15,24 +15,24 @@ Contact: <a href="mailto:test@test.com">mailto:test@test.com</a></p></header>
 <h2>Project license status</h2>
 <p>No project <code>LICENSE</code> has been chosen or added to this repository. Nothing in this notice assigns an owner identity or grants an open-source license for the IPTV Pro project itself. Third-party components remain subject to their own licenses.</p>
 <h2>Public web redistribution: review required</h2>
-<p>The browser-only-v1 public profile excludes libmedia/FFmpeg binaries and software-decoding compatibility playback. It includes browser video, native HLS, HLS.js and unmodified Mediabunny 1.65.2 core (MPL-2.0) for direct TS/MKV container remuxing to MSE fragmented MP4 with browser-supported codecs. No optional codec extensions or FFmpeg codec binaries are included. Remuxing does not add unsupported HEVC, AC-3 or DTS decoding or guarantee playback. Full MPL text, notices, source metadata and the matching original npm source archive accompany this bundle. MPL-covered source and its license grants remain available independently of application terms; our separate web/remux_bridge.js adapter is application code, not a vendor-library modification. No project license has been selected. The source repository includes optional developer assets that are not redistributed by this public profile. Their unresolved corresponding-source and replacement/relinking review applies to distributions containing them, not absent binaries in this bundle. This is not a legal guarantee: review the included components, content rights, operator identity and applicable disclosures. Remuxing is local: no provider proxy/backend or new CDN is added. Direct provider requests still require CORS and HTTPS support; finite remuxed media and seeking also require HTTP Range support. These requests can disclose source URLs, credentials and request metadata.</p>
+<p>The browser-only-v1 public profile excludes libmedia/FFmpeg binaries and software-decoding compatibility playback. The published Flutter web player uses browser-native playback, including native HLS where available. HLS.js and unmodified Mediabunny 1.66.5 core (MPL-2.0) are retained as legacy assets. Full MPL text, notices, source metadata and the matching original npm source archive accompany this bundle. MPL-covered source and its license grants remain available independently of application terms. No project license has been selected. The source repository includes optional developer assets that are not redistributed by this public profile. Their unresolved corresponding-source and replacement/relinking review applies to distributions containing them, not absent binaries in this bundle. This is not a legal guarantee: review the included components, content rights, operator identity and applicable disclosures. Direct provider requests are subject to browser CORS and HTTPS requirements, and seeking may require HTTP Range support. These requests can disclose source URLs, credentials and request metadata.</p>
 <h2>Flutter and package dependencies</h2>
 <p>The app&#x27;s <strong>Settings &gt; About &amp; Privacy &gt; Open source licenses</strong> screen uses Flutter&#x27;s <code>LicensePage</code> and generated <code>LicenseRegistry</code> data to display licenses supplied by Flutter and bundled Dart/Flutter packages. That in-app list is generated from the dependencies included in the particular build and is the appropriate dependency-level notice for that build.</p>
-<p>The locally patched <code>flutter_chrome_cast</code> <strong>2.0.0</strong> retains its <strong>BSD-3-Clause</strong> license in <a href="legal/packages/flutter_chrome_cast/LICENSE">packages/flutter_chrome_cast/LICENSE</a>. Its iOS Swift package minimum version fix is documented in <code>packages/flutter_chrome_cast/LOCAL_PATCHES.md</code>.</p>
+<p>The locally patched <code>flutter_chrome_cast</code> <strong>2.0.0</strong> retains its <strong>BSD-3-Clause</strong> license in <a href="legal/packages/flutter_chrome_cast/LICENSE">packages/flutter_chrome_cast/LICENSE</a>. Its native SDK and session integration changes are documented in <code>packages/flutter_chrome_cast/LOCAL_PATCHES.md</code>.</p>
 <h2>TMDB artwork and attribution</h2>
 <p>This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
 <p>TMDB (The Movie Database), <a href="https://www.themoviedb.org">https://www.themoviedb.org</a>, is the optional source for missing movie/series posters and backdrops. Its official attribution logo is included in Settings &gt; About &amp; Privacy. The approved source SVG and its PNG rasterization are retained in <code>assets/tmdb/</code>; artwork colors and proportions are not modified. See <code>assets/tmdb/README.md</code> for provenance.</p>
 <p>TMDB data/images and branding remain subject to TMDB&#x27;s applicable terms and attribution requirements; this notice does not grant a license to provider media. Developer API access is available for non-commercial use with attribution. Commercial distribution requires reviewing TMDB&#x27;s commercial licensing terms.</p>
 <h2>Browser HLS playback</h2>
 <p>Web builds bundle HLS.js <strong>1.7.4</strong>, copyright Dailymotion and contributors, licensed under the <strong>Apache License 2.0</strong>. Source: <a href="https://github.com/video-dev/hls.js">https://github.com/video-dev/hls.js</a>. The upstream <a href="vendor/hls.js-1.7.4/LICENSE">notice</a>, <a href="vendor/hls.js-1.7.4/APACHE-2.0.txt">full Apache license</a> and <a href="vendor/hls.js-1.7.4/SOURCE.json">source/hash metadata</a> ship in <code>web/vendor/hls.js-1.7.4/</code> alongside the unmodified JavaScript distribution. HLS.js transmuxes supported HLS media; it does not add codec transcoding.</p>
-<p>The locally patched <code>video_player_web</code> <strong>2.4.0</strong> remains subject to the Flutter Authors&#x27; <strong>BSD-3-Clause</strong> license, retained in <a href="legal/packages/video_player_web/LICENSE">packages/video_player_web/LICENSE</a>. Local integration changes are documented in that package&#x27;s <code>PATCHES.md</code>.</p>
+<p>The published <a href="https://pub.dev/packages/video_player_web/versions/2.4.0">`video_player_web` **2.4.0**</a> uses the Flutter Authors&#x27; <strong>BSD-3-Clause</strong> license. Its license is included in Flutter&#x27;s build-specific notices.</p>
 <h2>Browser container remuxing (Mediabunny)</h2>
-<p>The public <code>browser-only-v1</code> profile includes the unmodified <strong>Mediabunny 1.65.2 core</strong>, copyright (c) 2026-present Vanilagy and contributors, under the <strong>Mozilla Public License 2.0 (MPL-2.0)</strong>. Preserve the individual copyright/license notices in its covered source. The five pinned files in <code>web/vendor/mediabunny-1.65.2/</code> are <code>mediabunny.min.mjs</code>, <a href="vendor/mediabunny-1.65.2/LICENSE">full MPL license</a>, <a href="vendor/mediabunny-1.65.2/NOTICE.md">NOTICE.md</a>, <a href="vendor/mediabunny-1.65.2/SOURCE.json">SOURCE.json</a>, and the <a href="vendor/mediabunny-1.65.2/mediabunny-1.65.2.tgz">matching MPL-covered source download — original npm archive (TGZ)</a>. The archive&#x27;s pinned npm SHA-512 integrity and per-file SHA-256 hashes are recorded in <code>SOURCE.json</code> and verified offline by <code>tool/web_remux_assets.py</code>.</p>
-<p>That exact original npm archive contains 66 <code>package/src/*.ts</code> files: the preferred source form of the covered library, including its notices, plus README, package metadata, LICENSE and the upstream distribution. The archive is served alongside the library, not merely linked to a moving upstream repository. No vendor-library files have been modified. The app&#x27;s own adapter is separate in <code>web/remux_bridge.js</code>; no application-source license has been chosen. Upstream: <a href="https://github.com/Vanilagy/mediabunny">https://github.com/Vanilagy/mediabunny</a> at revision <code>173f6b70765fa3a6ffc1c82737514416fa559ef5</code>.</p>
+<p>The public <code>browser-only-v1</code> profile includes the unmodified <strong>Mediabunny 1.66.5 core</strong>, copyright (c) 2026-present Vanilagy and contributors, under the <strong>Mozilla Public License 2.0 (MPL-2.0)</strong>. Preserve the individual copyright/license notices in its covered source. The five pinned files in <code>web/vendor/mediabunny-1.66.5/</code> are <code>mediabunny.min.mjs</code>, <a href="vendor/mediabunny-1.66.5/LICENSE">full MPL license</a>, <a href="vendor/mediabunny-1.66.5/NOTICE.md">NOTICE.md</a>, <a href="vendor/mediabunny-1.66.5/SOURCE.json">SOURCE.json</a>, and the <a href="vendor/mediabunny-1.66.5/mediabunny-1.66.5.tgz">matching MPL-covered source download — original npm archive (TGZ)</a>. The archive&#x27;s pinned npm SHA-512 integrity and per-file SHA-256 hashes are recorded in <code>SOURCE.json</code> and verified offline by <code>tool/web_remux_assets.py</code>.</p>
+<p>That exact original npm archive contains 67 <code>package/src/*.ts</code> files, the preferred source form of the covered library. It includes the source notices, README, package metadata, LICENSE and the unmodified upstream distribution. The app serves the archive alongside the library and keeps its adapter in <code>web/remux_bridge.js</code>. <a href="https://github.com/Vanilagy/mediabunny/tree/52ca0157194bad6ae3f2a4238cf7cffaa7b8449a">Upstream revision</a></p>
 <p>MPL-covered source remains available under MPL-2.0. Its rights to use, modify and redistribute covered software, subject to that license, are not overridden by application terms or the project&#x27;s unchosen license. Distributors must retain the full license, notices, source metadata and matching covered-source download; review MPL obligations for any later covered-file modifications. This is not a grant of rights to provider content, codecs or project branding, or a claim of legal clearance.</p>
-<p>This core-only integration includes <strong>no optional codec-extension packages or FFmpeg codec binaries</strong>. It remuxes direct TS/MKV into MSE fragmented MP4 in the browser; it does not transcode or add unsupported HEVC, AC-3 or DTS codecs, bypass DRM, or guarantee playback. Assets are self-hosted; no new CDN, provider proxy or backend is added. Provider requests remain direct and subject to HTTP Range, CORS and HTTPS requirements and source-credential privacy risks described in <a href="privacy.html">Privacy</a>.</p>
+<p>These retained assets include the library and the former TS/MKV remux bridge. The published web player uses the browser&#x27;s built-in playback capabilities. Provider requests remain direct and subject to the requirements and source-credential privacy risks described in <a href="privacy.html">Privacy</a>.</p>
 <h2>Browser compatibility decoding excluded</h2>
-<p>The browser-only-v1 public profile excludes libmedia/FFmpeg binaries and software-decoding compatibility playback. It includes browser video, native HLS, HLS.js and unmodified Mediabunny 1.65.2 core (MPL-2.0) for direct TS/MKV container remuxing to MSE fragmented MP4 with browser-supported codecs. No optional codec extensions or FFmpeg codec binaries are included. Remuxing does not add unsupported HEVC, AC-3 or DTS decoding or guarantee playback. Full MPL text, notices, source metadata and the matching original npm source archive accompany this bundle. MPL-covered source and its license grants remain available independently of application terms; our separate web/remux_bridge.js adapter is application code, not a vendor-library modification. No project license has been selected. The source repository includes optional developer assets that are not redistributed by this public profile. Their unresolved corresponding-source and replacement/relinking review applies to distributions containing them, not absent binaries in this bundle. This is not a legal guarantee: review the included components, content rights, operator identity and applicable disclosures. Remuxing is local: no provider proxy/backend or new CDN is added. Direct provider requests still require CORS and HTTPS support; finite remuxed media and seeking also require HTTP Range support. These requests can disclose source URLs, credentials and request metadata.</p>
+<p>The browser-only-v1 public profile excludes libmedia/FFmpeg binaries and software-decoding compatibility playback. The published Flutter web player uses browser-native playback, including native HLS where available. HLS.js and unmodified Mediabunny 1.66.5 core (MPL-2.0) are retained as legacy assets. Full MPL text, notices, source metadata and the matching original npm source archive accompany this bundle. MPL-covered source and its license grants remain available independently of application terms. No project license has been selected. The source repository includes optional developer assets that are not redistributed by this public profile. Their unresolved corresponding-source and replacement/relinking review applies to distributions containing them, not absent binaries in this bundle. This is not a legal guarantee: review the included components, content rights, operator identity and applicable disclosures. Direct provider requests are subject to browser CORS and HTTPS requirements, and seeking may require HTTP Range support. These requests can disclose source URLs, credentials and request metadata.</p>
 <p>Optional developer assets and their notices are available in the <a href="https://github.com/jsismeiro/iptv-pro">source repository</a>.</p>
 <h2>Inter font</h2>
 <p>IPTV Pro bundles the Inter variable font. Its <a href="legal/assets/fonts/Inter-OFL.txt">original notice and full SIL Open Font License</a> are registered explicitly in the same in-app license screen. The license is also reproduced below without abridgment.</p>
@@ -125,7 +125,7 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 </pre><p><a href="legal/THIRD_PARTY_NOTICES.md">Original Markdown</a></p><h2>Build-specific Flutter/package licenses</h2><p><a href="legal/flutter-NOTICES">Original build-specific Flutter notices</a> | <a href="legal/flutter-licenses.txt">Readable build-specific Flutter licenses</a></p><h2>Full bundled license texts and source metadata</h2>
-<p><a href="vendor/mediabunny-1.65.2/mediabunny-1.65.2.tgz" download>Download matching MPL-covered source — Mediabunny 1.65.2 (original npm archive, TGZ)</a></p>
+<p><a href="vendor/mediabunny-1.66.5/mediabunny-1.66.5.tgz" download>Download matching MPL-covered source — Mediabunny 1.66.5 (original npm archive, TGZ)</a></p>
 <h3>web/vendor/hls.js-1.7.4/LICENSE</h3><p><a href="vendor/hls.js-1.7.4/LICENSE">Original file</a></p>
 <pre>Copyright (c) 2017 Dailymotion (http://www.dailymotion.com)
 
@@ -394,7 +394,7 @@ THE SOFTWARE.
   }
 }
 </pre>
-<h3>web/vendor/mediabunny-1.65.2/LICENSE</h3><p><a href="vendor/mediabunny-1.65.2/LICENSE">Original file</a></p>
+<h3>web/vendor/mediabunny-1.66.5/LICENSE</h3><p><a href="vendor/mediabunny-1.66.5/LICENSE">Original file</a></p>
 <pre>Mozilla Public License Version 2.0
 ==================================
 
@@ -769,8 +769,8 @@ Exhibit B - &quot;Incompatible With Secondary Licenses&quot; Notice
   This Source Code Form is &quot;Incompatible With Secondary Licenses&quot;, as
   defined by the Mozilla Public License, v. 2.0.
 </pre>
-<h3>web/vendor/mediabunny-1.65.2/NOTICE.md</h3><p><a href="vendor/mediabunny-1.65.2/NOTICE.md">Original file</a></p>
-<pre># Mediabunny 1.65.2: browser container remuxing
+<h3>web/vendor/mediabunny-1.66.5/NOTICE.md</h3><p><a href="vendor/mediabunny-1.66.5/NOTICE.md">Original file</a></p>
+<pre># Mediabunny 1.66.5: browser container remuxing
 
 Copyright (c) 2026-present Vanilagy and contributors; preserve the individual
 copyright/license notices in the original covered source files.
@@ -782,7 +782,7 @@ the browser cannot decode and does not bypass provider CORS, HTTPS or DRM.
 
 ## Corresponding covered source
 
-The original npm archive, mediabunny-1.65.2.tgz, is served beside this notice and the
+The original npm archive, mediabunny-1.66.5.tgz, is served beside this notice and the
 JavaScript bundle. It includes package/src/*.ts: the preferred source form of
 the covered library, including its MPL notices, along with package metadata,
 README and the original distribution. No library files have been modified.
@@ -791,33 +791,33 @@ The MPL-covered library source remains available under MPL-2.0; application
 terms do not restrict rights granted by that license.
 
 Upstream source revision:
-https://github.com/Vanilagy/mediabunny/tree/173f6b70765fa3a6ffc1c82737514416fa559ef5
+https://github.com/Vanilagy/mediabunny/tree/52ca0157194bad6ae3f2a4238cf7cffaa7b8449a
 Upstream package:
-https://registry.npmjs.org/mediabunny/-/mediabunny-1.65.2.tgz
+https://registry.npmjs.org/mediabunny/-/mediabunny-1.66.5.tgz
 
 SOURCE.json records the pinned npm integrity and per-file SHA-256 hashes.
 This is provenance and notice packaging, not legal clearance, independent
 binary reproducibility certification, or a grant of codec/content rights.
 </pre>
-<h3>web/vendor/mediabunny-1.65.2/SOURCE.json</h3><p><a href="vendor/mediabunny-1.65.2/SOURCE.json">Original file</a></p>
+<h3>web/vendor/mediabunny-1.66.5/SOURCE.json</h3><p><a href="vendor/mediabunny-1.66.5/SOURCE.json">Original file</a></p>
 <pre>{
   &quot;project&quot;: &quot;https://github.com/Vanilagy/mediabunny&quot;,
-  &quot;version&quot;: &quot;1.65.2&quot;,
-  &quot;revision&quot;: &quot;173f6b70765fa3a6ffc1c82737514416fa559ef5&quot;,
+  &quot;version&quot;: &quot;1.66.5&quot;,
+  &quot;revision&quot;: &quot;52ca0157194bad6ae3f2a4238cf7cffaa7b8449a&quot;,
   &quot;license&quot;: &quot;MPL-2.0&quot;,
-  &quot;npm_tarball&quot;: &quot;https://registry.npmjs.org/mediabunny/-/mediabunny-1.65.2.tgz&quot;,
-  &quot;npm_integrity&quot;: &quot;sha512-goZpibvo/5hkc/56WVNm93Ini+o7K4y8aXA20c/BN1B+m3L5aHQa8MTvO+S1APg/YI8kMILtrX6QCqUtxLW7bA==&quot;,
-  &quot;covered_source_archive&quot;: &quot;mediabunny-1.65.2.tgz&quot;,
+  &quot;npm_tarball&quot;: &quot;https://registry.npmjs.org/mediabunny/-/mediabunny-1.66.5.tgz&quot;,
+  &quot;npm_integrity&quot;: &quot;sha512-g2H+TdA0cKszM4ZKae9JszxWKLUpmte1Je/F9TY5Et0uO9a6k82V7HGrI3X9RT6ILFOK3Vi2nB9SjifWn5yyPw==&quot;,
+  &quot;covered_source_archive&quot;: &quot;mediabunny-1.66.5.tgz&quot;,
   &quot;note&quot;: &quot;Unmodified core only; browser codecs; no FFmpeg or optional codec extensions.&quot;,
   &quot;files&quot;: {
     &quot;LICENSE&quot;: &quot;3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04&quot;,
-    &quot;NOTICE.md&quot;: &quot;54f04a130eb8a5455cffab87d23c634e65a0b27cdc5af61f6478a8ff4479b3f3&quot;,
-    &quot;mediabunny-1.65.2.tgz&quot;: &quot;93bceb27fd807e06e8b6a0e9e02350bf69e1d70da12d685dd0b133b54c3b1ff6&quot;,
-    &quot;mediabunny.min.mjs&quot;: &quot;08149edcc8cf980da65d94a0a54a8fc0fa85a65f89b66f55c906f33618363919&quot;
+    &quot;NOTICE.md&quot;: &quot;4c283f411aab544895029f4d5f4d9e0a9248ba60d6ce16f482648241553e6b38&quot;,
+    &quot;mediabunny-1.66.5.tgz&quot;: &quot;5ff58a9c422550422e75def409bf69e6f722eb49b4135b3d8a352d073547c198&quot;,
+    &quot;mediabunny.min.mjs&quot;: &quot;42d6f069c9a96836f97be3a93a5c4fdceb3695217e04a07bf345ae597c0dc9c4&quot;
   }
 }
 </pre>
-<h3>web/vendor/mediabunny-1.65.2/mediabunny-1.65.2.tgz</h3><p><a href="vendor/mediabunny-1.65.2/mediabunny-1.65.2.tgz" download>Download original source archive (binary TGZ)</a></p>
+<h3>web/vendor/mediabunny-1.66.5/mediabunny-1.66.5.tgz</h3><p><a href="vendor/mediabunny-1.66.5/mediabunny-1.66.5.tgz" download>Download original source archive (binary TGZ)</a></p>
 <h3>packages/flutter_chrome_cast/LICENSE</h3><p><a href="legal/packages/flutter_chrome_cast/LICENSE">Original file</a></p>
 <pre>Copyright 2023 felnanuke2
 
@@ -830,33 +830,6 @@ Redistribution and use in source and binary forms, with or without modification,
 3. Neither the name of the copyright holder nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
 
 THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS “AS IS” AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.</pre>
-<h3>packages/video_player_web/LICENSE</h3><p><a href="legal/packages/video_player_web/LICENSE">Original file</a></p>
-<pre>Copyright 2013 The Flutter Authors. All rights reserved.
-
-Redistribution and use in source and binary forms, with or without modification,
-are permitted provided that the following conditions are met:
-
-    * Redistributions of source code must retain the above copyright
-      notice, this list of conditions and the following disclaimer.
-    * Redistributions in binary form must reproduce the above
-      copyright notice, this list of conditions and the following
-      disclaimer in the documentation and/or other materials provided
-      with the distribution.
-    * Neither the name of Google Inc. nor the names of its
-      contributors may be used to endorse or promote products derived
-      from this software without specific prior written permission.
-
-THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS &quot;AS IS&quot; AND
-ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
-WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
-DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR
-ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
-(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
-LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON
-ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
-(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
-SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-</pre>
 <h3>assets/fonts/Inter-OFL.txt</h3><p><a href="legal/assets/fonts/Inter-OFL.txt">Original file</a></p>
 <pre>Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
 

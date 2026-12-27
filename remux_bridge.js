@@ -1,4 +1,4 @@
-/* Compressed-packet remuxing only. Runtime: locally vendored Mediabunny 1.65.2. */
+/* Compressed-packet remuxing only. Runtime: locally vendored Mediabunny 1.66.5. */
 (function (root) {
   'use strict';
 
@@ -32,7 +32,7 @@
     function load() {
       if (!runtime) {
         runtime = Promise.resolve().then(() => importRuntime(new env.URL(
-          'vendor/mediabunny-1.65.2/mediabunny.min.mjs', env.document.baseURI,
+          'vendor/mediabunny-1.66.5/mediabunny.min.mjs', env.document.baseURI,
         ).href)).then(mb => {
           mb.Logging.level = mb.LogLevel.Silent;
           return mb;
@@ -144,14 +144,20 @@
         }));
       }
       operation(g, action) {
-        const next = g.serial.then(() => { this.check(g); return this.event(g, g.sb, 'updateend', action); });
+        const next = g.serial.then(async () => {
+          this.check(g);
+          await this.event(g, g.sb, 'updateend', action);
+          // MSE appends/removals need not produce a DOM progress event. Forward
+          // the new TimeRanges even while video_player's position poll is paused.
+          if (this.active(g) && env.Event) this.video.dispatchEvent(new env.Event('progress'));
+        });
         g.serial = next.catch(() => {});
         return next;
       }
       async evict(g, quota = false) {
         const ranges = g.sb.buffered;
         const now = g.positioned ? this.video.currentTime : g.target;
-        const cutoff = Math.max(0, now - (quota ? 1 : BACK));
+        const cutoff = Math.max(0, now - (quota ? 1 : g.live === false ? 60 : BACK));
         if (ranges.length && ranges.start(0) < cutoff) {
           await this.operation(g, () => g.sb.remove(ranges.start(0), cutoff));
           return true;
@@ -192,7 +198,8 @@
         this.position(g);
       }
       async room(g, timestamp) {
-        while (timestamp > (g.positioned ? this.video.currentTime : g.target) + FORWARD) {
+        const forward = g.live === false ? 90 : FORWARD;
+                while (timestamp > (g.positioned ? this.video.currentTime : g.target) + forward) {
           if (!g.positioned) throw error('WEB_REMUX_CONTAINER_ERROR');
           await this.guard(g, new Promise(resolve => { g.wake = resolve; }));
           g.wake = undefined;

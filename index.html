@@ -43,6 +43,11 @@
           background-size: 100% 100%;
     }
 
+    /* Let Flutter receive gestures while its video controls are in use. */
+    video[id^="videoElement-"]:not([controls]) {
+      pointer-events: none;
+    }
+
     .center {
       margin: 0;
       position: absolute;
@@ -136,6 +141,7 @@
   <script>
     // Startup-only: never leave an HTML overlay above the running player.
     window.addEventListener("flutter-first-frame", () => {
+      removeSplashFromWeb();
       document.getElementById("startup-legal")?.remove();
     }, { once: true });
   </script>
@@ -193,27 +199,7 @@
         document.body.appendChild(bootstrap);
       }
 
-      function loadCompatibilityBridge() { loadFlutter(); }
-
-      function loadRemuxBridge() {
-        const remux = document.createElement("script");
-        remux.src = "remux_bridge.js";
-        remux.onload = loadCompatibilityBridge;
-        remux.onerror = () => {
-          console.warn("Container remuxing could not be loaded; standard browser playback remains available.");
-          loadCompatibilityBridge();
-        };
-        document.body.appendChild(remux);
-      }
-
-      const hls = document.createElement("script");
-      hls.src = "vendor/hls.js-1.7.4/hls.min.js";
-      hls.onload = loadRemuxBridge;
-      hls.onerror = () => {
-        console.warn("Bundled HLS support could not be loaded; remuxing or browser-native playback may still be available.");
-        loadRemuxBridge();
-      };
-      document.body.appendChild(hls);
+      loadFlutter();
     })();
   </script>
 
